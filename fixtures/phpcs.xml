@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="Fixtures"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="../phpcs.xsd">
+    <description>Extends the base ruleset the way a consuming project does.</description>
+
+    <rule ref="../base.phpcs.xml" />
+
+    <rule ref="SlevomatCodingStandard.Files.TypeNameMatchesFileName">
+        <properties>
+            <property name="rootNamespaces" type="array">
+                <element key="fixtures/valid" value="Fixtures\Valid"/>
+                <element key="fixtures/invalid" value="Fixtures\Invalid"/>
+            </property>
+        </properties>
+    </rule>
+</ruleset>
