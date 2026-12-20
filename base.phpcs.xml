@@ -150,15 +150,6 @@
         </properties>
     </rule>
 
-    <!-- add functions and global constants to use -->
-    <rule ref="SlevomatCodingStandard.Namespaces.ReferenceUsedNamesOnly" >
-        <properties>
-            <property name="searchAnnotations" value="true"/>
-            <property name="allowFallbackGlobalFunctions" value="false"/>
-            <property name="allowFallbackGlobalConstants" value="false"/>
-        </properties>
-    </rule>
-
     <!-- single line condition, if less than 120 chars length -->
     <rule ref="SlevomatCodingStandard.ControlStructures.RequireSingleLineCondition">
         <properties>

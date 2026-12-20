@@ -10,12 +10,10 @@ Create `.phpcs.xml` file in your project and extend `base.phpcs.xml`. Base confi
 Run Composer in Docker (no local PHP/Composer needed):
 
 ```sh
-docker run --rm -it \
-  -u "$(id -u):$(id -g)" \
-  -v "$PWD":/app \
-  -w /app \
-  composer:2 update
+docker compose run --rm cli composer update
 ```
+
+The `cli` container runs as UID/GID 1000 by default; override with `UID=$(id -u) GID=$(id -g) docker compose run --rm cli ...` if yours differ.
 
 Notes:
 - For local development only; in CI/CD prefer reproducible installs (composer install) rather than updates.
