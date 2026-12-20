@@ -6,13 +6,21 @@ cd "$(dirname "$0")/.."
 phpcs=vendor/bin/phpcs
 failed=0
 
-echo "== Ruleset matches phpcs.xsd"
+echo "== phpcs.xsd matches the installed phpcs schema"
+if diff -q phpcs.xsd vendor/squizlabs/php_codesniffer/phpcs.xsd > /dev/null; then
+    echo "ok   phpcs.xsd"
+else
+    echo "phpcs.xsd differs, refresh it: cp vendor/squizlabs/php_codesniffer/phpcs.xsd phpcs.xsd" >&2
+    failed=1
+fi
+
+echo "== Ruleset matches the phpcs schema"
 for ruleset in base.phpcs.xml fixtures/phpcs.xml; do
     php -r '
         libxml_use_internal_errors(true);
         $dom = new DOMDocument();
         $dom->load($argv[1]);
-        if (!$dom->schemaValidate("phpcs.xsd")) {
+        if (!$dom->schemaValidate("vendor/squizlabs/php_codesniffer/phpcs.xsd")) {
             foreach (libxml_get_errors() as $error) {
                 fwrite(STDERR, sprintf("%s:%d %s", $argv[1], $error->line, $error->message));
             }

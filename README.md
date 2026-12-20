@@ -26,7 +26,8 @@ docker compose run --rm cli bin/test.sh
 ```
 
 `bin/test.sh` checks that:
-- `base.phpcs.xml` and `fixtures/phpcs.xml` match `phpcs.xsd`,
+- `phpcs.xsd` is identical to the installed phpcs schema (refresh it with `cp vendor/squizlabs/php_codesniffer/phpcs.xsd phpcs.xsd` after a phpcs update),
+- `base.phpcs.xml` and `fixtures/phpcs.xml` match the schema of the installed phpcs (`vendor/squizlabs/php_codesniffer/phpcs.xsd`),
 - the ruleset loads (no missing or renamed sniffs),
 - every file in `fixtures/valid` passes without errors or warnings,
 - every file in `fixtures/invalid` reports exactly the sniff codes listed in its `.expected` file.
